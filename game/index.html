@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topple Town - Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo">TOPPLE TOWN</span>
+    <span class="tagline">the build-it, break-it physics sandbox</span>
+  </div>
+  <div class="hud">
+    <span class="hud-chip">Parts: <strong id="partCount">0</strong></span>
+    <span class="hud-chip">Stars: <strong id="starCount">0</strong> / 3</span>
+    <button id="muteBtn" type="button">Sound (M)</button>
+  </div>
+</header>
+
+<main id="layout">
+  <aside id="panel">
+    <section>
+      <h2>Tool</h2>
+      <div class="btn-grid cols-2">
+        <button type="button" data-tool="spawn" class="active">Spawn</button>
+        <button type="button" data-tool="grab">Grab (G)</button>
+        <button type="button" data-tool="rotate">Rotate (R)</button>
+        <button type="button" data-tool="bomb">Bomb (B)</button>
+        <button type="button" data-tool="erase">Erase (X)</button>
+        <button type="button" id="pauseBtn">Pause</button>
+        <button type="button" id="slowBtn">Slow-mo</button>
+        <button type="button" id="clearBtn">Clear (C)</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Part (keys 1-6)</h2>
+      <div class="btn-grid cols-2">
+        <button type="button" data-part="crate" class="active">Crate</button>
+        <button type="button" data-part="plank">Plank</button>
+        <button type="button" data-part="beam">Beam</button>
+        <button type="button" data-part="block">Block</button>
+        <button type="button" data-part="ball">Ball</button>
+        <button type="button" data-part="wheel">Wheel</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Material</h2>
+      <div class="btn-grid cols-2">
+        <button type="button" data-material="pine" class="active">Pine wood</button>
+        <button type="button" data-material="stone">Stone</button>
+        <button type="button" data-material="rubber">Rubber</button>
+        <button type="button" data-material="ice">Ice</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Build a scene</h2>
+      <div class="btn-grid cols-2">
+        <button type="button" data-scene="tower">Tower</button>
+        <button type="button" data-scene="castle">Castle</button>
+        <button type="button" data-scene="pyramid">Pyramid</button>
+        <button type="button" data-scene="car">Car</button>
+        <button type="button" data-scene="bridge">Bridge banks</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Physics</h2>
+      <label class="slider-row">Gravity <span id="gravityVal">100%</span></label>
+      <input id="gravitySlider" type="range" min="10" max="200" value="100">
+      <div class="btn-grid cols-3">
+        <button type="button" id="moonBtn">Moon</button>
+        <button type="button" id="earthBtn">Earth</button>
+        <button type="button" id="flipGravityBtn">Flip!</button>
+      </div>
+      <label class="slider-row">Wind <span id="windVal">0</span></label>
+      <input id="windSlider" type="range" min="-100" max="100" value="0">
+    </section>
+  </aside>
+
+  <div id="stage">
+    <canvas id="yard" width="1280" height="720"></canvas>
+    <div id="challenges">
+      <span class="chal" id="chal-sky"><span class="chal-star">&#9733;</span> <strong>Sky High</strong> - hold a part over the star line</span>
+      <span class="chal" id="chal-bridge"><span class="chal-star">&#9733;</span> <strong>Bridge It</strong> - park a ball in the goal hoop</span>
+      <span class="chal" id="chal-crown"><span class="chal-star">&#9733;</span> <strong>Crown Down</strong> - knock the castle crown to the ground</span>
+    </div>
+    <p id="help">Pick a part and click the yard to build. Drag parts to throw them, Q/E rotates, right-drag grabs anywhere, Space pauses. Then drop a bomb and watch your masterpiece topple.</p>
+  </div>
+</main>
+
+<script src="src/config.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/parts.js"></script>
+<script src="src/render.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/challenges.js"></script>
+<script src="src/tools.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
